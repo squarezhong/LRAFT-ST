@@ -67,3 +67,17 @@ You can train a new LRAFT-ST model from scratch using the following command. It 
 ```Shell
 python train.py --gpu 0 --arch LRAFT-ST --name LRAFT-ST_newModel_Dataset_1 --channel_threshold True --kd True --input_teacher ./precomputed_ckpts/RAFT_4-ST-Dataset1/ckpt.tar --batch_size 6 --epochs 50 --iters 12 --l2 True --l2_factor 0.0001 --ls True --ls_factor 0.1 --lf True --lf_factor 0.0001 --dataset dataset1 --recover False 
 ```
+
+## Citation
+If you find our work useful in your research, please consider citing:
+```
+@ARTICLE{11028589,
+  author={Wang, Zhi and Chen, Tehuan and Xu, Chao and Cai, Shengze},
+  journal={IEEE Transactions on Instrumentation and Measurement}, 
+  title={A Lightweight Deep Optical Flow Network with Soft Threshold for Particle Image Velocimetry}, 
+  year={2025},
+  volume={},
+  number={},
+  pages={1-1},
+  doi={10.1109/TIM.2025.3577856}}
+```

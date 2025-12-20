@@ -68,6 +68,9 @@ You can train a new LRAFT-ST model from scratch using the following command. It 
 python train.py --gpu 0 --arch LRAFT-ST --name LRAFT-ST_newModel_Dataset_1 --channel_threshold True --kd True --input_teacher ./precomputed_ckpts/RAFT_4-ST-Dataset1/ckpt.tar --batch_size 6 --epochs 50 --iters 12 --l2 True --l2_factor 0.0001 --ls True --ls_factor 0.1 --lf True --lf_factor 0.0001 --dataset dataset1 --recover False 
 ```
 
+## Dataset 1 split
+The split of Dataset 1 used in this work follows: https://drive.google.com/drive/folders/1AK8zssgR04XkVlotlXYxLlN_ZE08sT2n?usp=drive_link
+
 ## Citation
 If you find our work useful in your research, please consider citing:
 ```

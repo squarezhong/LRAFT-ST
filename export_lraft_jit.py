@@ -43,7 +43,7 @@ if str(_PROJECT_ROOT) not in sys.path:
 
 # We import the concrete model class; this is only needed at export time.
 import importlib
-_lraft_module = importlib.import_module("LRAFT-ST.RAFT_threshold")
+_lraft_module = importlib.import_module("LRAFT_ST.RAFT_threshold")
 LRAFT_ST = _lraft_module.LRAFT_ST
 CorrBlock = _lraft_module.CorrBlock
 
@@ -86,10 +86,10 @@ class LRAFT_JIT_Wrapper(nn.Module):
     # -- helpers (copied from LRAFT_ST to keep this module self-contained) --
 
     @staticmethod
-    def _coords_grid(batch: int, ht: int, wd: int, device: torch.device) -> torch.Tensor:
+    def _coords_grid(batch: int, ht: int, wd: int, img: torch.Tensor) -> torch.Tensor:
         coords_y, coords_x = torch.meshgrid(
-            torch.arange(ht, device=device, dtype=torch.float32),
-            torch.arange(wd, device=device, dtype=torch.float32),
+            torch.arange(ht, dtype=torch.float32).type_as(img),
+            torch.arange(wd, dtype=torch.float32).type_as(img),
             indexing="ij",
         )
         coords = torch.stack([coords_x, coords_y], dim=0)  # [2, H, W]
@@ -98,7 +98,7 @@ class LRAFT_JIT_Wrapper(nn.Module):
     def _initialize_flow(self, img: torch.Tensor) -> tuple:
         N, _C, H, W = img.shape
         scale = self.corr_levels  # == 4
-        coords0 = self._coords_grid(N, H // scale, W // scale, img.device)
+        coords0 = self._coords_grid(N, H // scale, W // scale, img)
         coords1 = coords0.clone()
         return coords0, coords1
 
